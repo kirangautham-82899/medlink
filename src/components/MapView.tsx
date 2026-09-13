@@ -123,11 +123,11 @@ export default function MapView({ user, points = [], selectedId, onSelect, time 
           const top = `${Math.max(0, Math.min(1, cl.pos.y)) * 100}%`
           if (cl.members.length === 1) {
             const it = cl.members[0]
-            const color = it.trust >= 92 ? 'bg-emerald-500' : it.trust >= 85 ? 'bg-amber-500' : 'bg-rose-500'
+            const color = it.trust >= 92 ? 'bg-violet-500' : it.trust >= 85 ? 'bg-amber-500' : 'bg-rose-500'
             const ring = highContrast
               ? 'ring-white'
               : it.trust >= 92
-              ? 'ring-emerald-200'
+              ? 'ring-violet-200'
               : it.trust >= 85
               ? 'ring-amber-200'
               : 'ring-rose-200'
@@ -170,11 +170,11 @@ export default function MapView({ user, points = [], selectedId, onSelect, time 
           // For clusters with multiple members, render a compact count marker
           const size = 22 + Math.min(10, cl.members.length) // slightly grow with count
           const best = cl.members.reduce((a, b) => (a.trust >= b.trust ? a : b))
-          const color = best.trust >= 92 ? 'bg-emerald-600' : best.trust >= 85 ? 'bg-amber-600' : 'bg-rose-600'
+          const color = best.trust >= 92 ? 'bg-violet-600' : best.trust >= 85 ? 'bg-amber-600' : 'bg-rose-600'
           const ring = highContrast
             ? 'ring-white'
             : best.trust >= 92
-            ? 'ring-emerald-200'
+            ? 'ring-violet-200'
             : best.trust >= 85
             ? 'ring-amber-200'
             : 'ring-rose-200'
@@ -247,7 +247,7 @@ export default function MapView({ user, points = [], selectedId, onSelect, time 
       <div className="absolute right-3 top-3 space-y-2 text-xs">
         <div className="rounded-xl bg-white/85 px-3 py-2 backdrop-blur shadow">
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-emerald-500" /> High trust</span>
+            <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-violet-500" /> High trust</span>
             <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-amber-500" /> Medium</span>
             <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-rose-500" /> Low</span>
           </div>

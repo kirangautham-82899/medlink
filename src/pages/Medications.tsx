@@ -88,10 +88,10 @@ export default function Medications() {
   return (
     <div className="max-w-4xl mx-auto p-4">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold text-emerald-700">My Medications</h1>
+        <h1 className="text-2xl font-bold text-violet-700">My Medications</h1>
         <button
           onClick={() => setShowAddForm(true)}
-          className="flex items-center gap-2 bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700 transition-colors"
+          className="flex items-center gap-2 bg-violet-600 text-white px-4 py-2 rounded-lg hover:bg-violet-700 transition-colors"
         >
           <Plus size={18} /> Add Medication
         </button>
@@ -129,7 +129,7 @@ export default function Medications() {
             <div className="mt-6">
               <button
                 onClick={() => setShowAddForm(true)}
-                className="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none"
+                className="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-violet-600 hover:bg-violet-700 focus:outline-none"
               >
                 <Plus className="-ml-1 mr-2 h-5 w-5" />
                 Add Medication
@@ -143,8 +143,8 @@ export default function Medications() {
                 <div className="flex items-center justify-between">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-3">
-                      <div className="flex-shrink-0 h-10 w-10 rounded-full bg-emerald-100 flex items-center justify-center">
-                        <Pill className="h-5 w-5 text-emerald-600" />
+                      <div className="flex-shrink-0 h-10 w-10 rounded-full bg-violet-100 flex items-center justify-center">
+                        <Pill className="h-5 w-5 text-violet-600" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-medium text-gray-900 truncate">
@@ -174,7 +174,7 @@ export default function Medications() {
                           onChange={() => toggleReminder(med.id)}
                           className="sr-only peer"
                         />
-                        <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                        <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-violet-600"></div>
                       </label>
                     </div>
                     <button
@@ -217,7 +217,7 @@ export default function Medications() {
                     id="name"
                     value={newMed.name}
                     onChange={(e) => setNewMed({...newMed, name: e.target.value})}
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-violet-500 focus:ring-violet-500"
                     placeholder="e.g., Ibuprofen"
                   />
                 </div>
@@ -232,7 +232,7 @@ export default function Medications() {
                       id="dosage"
                       value={newMed.dosage}
                       onChange={(e) => setNewMed({...newMed, dosage: e.target.value})}
-                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-violet-500 focus:ring-violet-500"
                       placeholder="e.g., 200mg"
                     />
                   </div>
@@ -245,7 +245,7 @@ export default function Medications() {
                       id="frequency"
                       value={newMed.frequency}
                       onChange={(e) => setNewMed({...newMed, frequency: e.target.value})}
-                      className="mt-1 block w-full rounded-md border-gray-300 py-2 pl-3 pr-10 text-base focus:border-emerald-500 focus:outline-none focus:ring-emerald-500 sm:text-sm"
+                      className="mt-1 block w-full rounded-md border-gray-300 py-2 pl-3 pr-10 text-base focus:border-violet-500 focus:outline-none focus:ring-violet-500 sm:text-sm"
                     >
                       <option value="daily">Daily</option>
                       <option value="twice">Twice a day</option>
@@ -266,7 +266,7 @@ export default function Medications() {
                       id="time"
                       value={newMed.time}
                       onChange={(e) => setNewMed({...newMed, time: e.target.value})}
-                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-violet-500 focus:ring-violet-500"
                     />
                   </div>
                   
@@ -279,7 +279,7 @@ export default function Medications() {
                       id="startDate"
                       value={newMed.startDate}
                       onChange={(e) => setNewMed({...newMed, startDate: e.target.value})}
-                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-violet-500 focus:ring-violet-500"
                     />
                   </div>
                 </div>
@@ -291,7 +291,7 @@ export default function Medications() {
                   <textarea
                     id="notes"
                     rows={3}
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-violet-500 focus:ring-violet-500"
                     placeholder="Any special instructions?"
                   />
                 </div>
@@ -303,7 +303,7 @@ export default function Medications() {
                     type="checkbox"
                     checked={newMed.reminders}
                     onChange={(e) => setNewMed({...newMed, reminders: e.target.checked})}
-                    className="h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
+                    className="h-4 w-4 rounded border-gray-300 text-violet-600 focus:ring-violet-500"
                   />
                   <label htmlFor="reminders" className="ml-2 block text-sm text-gray-700">
                     Enable reminders for this medication
@@ -315,7 +315,7 @@ export default function Medications() {
                 <button
                   type="button"
                   onClick={() => setShowAddForm(false)}
-                  className="rounded-md border border-gray-300 bg-white py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+                  className="rounded-md border border-gray-300 bg-white py-2 px-4 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2"
                 >
                   Cancel
                 </button>
@@ -323,10 +323,10 @@ export default function Medications() {
                   type="button"
                   onClick={addMedication}
                   disabled={!newMed.name || !newMed.dosage}
-                  className={`inline-flex justify-center rounded-md border border-transparent py-2 px-4 text-sm font-medium text-white shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 ${
+                  className={`inline-flex justify-center rounded-md border border-transparent py-2 px-4 text-sm font-medium text-white shadow-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 ${
                     !newMed.name || !newMed.dosage
-                      ? 'bg-emerald-300 cursor-not-allowed'
-                      : 'bg-emerald-600 hover:bg-emerald-700'
+                      ? 'bg-violet-300 cursor-not-allowed'
+                      : 'bg-violet-600 hover:bg-violet-700'
                   }`}
                 >
                   Add Medication

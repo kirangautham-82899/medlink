@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Activity, HeartPulse, Brain, Video, Clock, AlertTriangle, BarChart3 } from 'lucide-react';
 
 type HealthMetric = {
@@ -50,24 +51,33 @@ const HealthDashboard = () => {
   }
   
   // Simple bar chart component
-  const SimpleBarChart = ({ data, color = 'emerald' }: { data: HealthMetric[], color?: string }) => {
+  const barColorClasses: Record<string, string> = {
+    violet: 'bg-violet-400',
+    red: 'bg-rose-400',
+    blue: 'bg-sky-400',
+  };
+
+  const SimpleBarChart = ({ data, color = 'violet' }: { data: HealthMetric[], color?: string }) => {
     const maxValue = Math.max(...data.map(d => d.value));
     const height = 150;
-    
+    const barClass = barColorClasses[color] || barColorClasses.violet;
+
     return (
       <div className="flex items-end h-full w-full gap-1 pt-4">
         {data.map((item, i) => {
           const barHeight = (item.value / maxValue) * height;
           return (
-            <div key={i} className="flex-1 flex flex-col items-center h-full">
-              <div 
-                className={`w-full bg-${color}-200 rounded-t-sm`}
-                style={{ height: `${barHeight}px` }}
+            <motion.div key={i} className="flex-1 flex flex-col items-center h-full justify-end">
+              <motion.div
+                className={`w-full ${barClass} rounded-t-sm`}
+                initial={{ height: 0 }}
+                animate={{ height: barHeight }}
+                transition={{ duration: 0.5, delay: i * 0.05, ease: 'easeOut' }}
               />
               <div className="text-xs text-gray-500 mt-1">
                 {item.date.split(' ')[0]}
               </div>
-            </div>
+            </motion.div>
           );
         })}
       </div>
@@ -118,7 +128,7 @@ const HealthDashboard = () => {
            flex space-x-3">
             <button 
               onClick={() => startTelehealth()}
-              className="flex items-center px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors"
+              className="flex items-center px-4 py-2 bg-violet-600 text-white rounded-lg hover:bg-violet-700 transition-colors"
             >
               <Video className="w-5 h-5 mr-2" />
               Start Video Consultation
@@ -139,7 +149,7 @@ const HealthDashboard = () => {
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`${activeTab === tab.id
-                  ? 'border-emerald-500 text-emerald-600'
+                  ? 'border-violet-500 text-violet-600'
                   : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
                   } whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm flex items-center`}
               >
@@ -151,7 +161,15 @@ const HealthDashboard = () => {
         </div>
 
         {/* Tab Content */}
-        <div className="bg-white rounded-xl shadow-sm p-6">
+        <div className="bg-white rounded-xl shadow-sm p-6 overflow-hidden">
+        <AnimatePresence mode="wait">
+        <motion.div
+          key={activeTab}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.2 }}
+        >
           {activeTab === 'overview' && (
             <div className="space-y-8">
               {/* Health Stats */}
@@ -216,7 +234,7 @@ const HealthDashboard = () => {
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-lg font-medium">Today's Medications</h3>
-                  <button className="text-sm text-emerald-600 hover:text-emerald-800">View All</button>
+                  <button className="text-sm text-violet-600 hover:text-violet-800">View All</button>
                 </div>
                 <div className="space-y-2">
                   {healthData.medications.map((med) => (
@@ -255,12 +273,12 @@ const HealthDashboard = () => {
                     value={newSymptom}
                     onChange={(e) => setNewSymptom(e.target.value)}
                     placeholder="Enter a symptom (e.g., headache, fever)"
-                    className="flex-1 rounded-l-lg border border-r-0 border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
+                    className="flex-1 rounded-l-lg border border-r-0 border-gray-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent"
                     onKeyPress={(e) => e.key === 'Enter' && addSymptom()}
                   />
                   <button
                     onClick={addSymptom}
-                    className="bg-emerald-600 text-white px-4 py-2 rounded-r-lg hover:bg-emerald-700 transition-colors"
+                    className="bg-violet-600 text-white px-4 py-2 rounded-r-lg hover:bg-violet-700 transition-colors"
                   >
                     Add
                   </button>
@@ -297,7 +315,7 @@ const HealthDashboard = () => {
                                 : s
                             ));
                           }}
-                          className="text-sm border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                          className="text-sm border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-violet-500"
                         >
                           <option value="low">Low</option>
                           <option value="medium">Medium</option>
@@ -321,24 +339,24 @@ const HealthDashboard = () => {
               </p>
               <button
                 onClick={startTelehealth}
-                className="bg-emerald-600 text-white px-6 py-3 rounded-lg hover:bg-emerald-700 transition-colors inline-flex items-center mx-auto"
+                className="bg-violet-600 text-white px-6 py-3 rounded-lg hover:bg-violet-700 transition-colors inline-flex items-center mx-auto"
               >
                 <Video className="w-5 h-5 mr-2" />
                 Start Video Consultation
               </button>
               <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
                 <FeatureCard 
-                  icon={<Clock className="h-6 w-6 text-emerald-600" />}
+                  icon={<Clock className="h-6 w-6 text-violet-600" />}
                   title="24/7 Availability"
                   description="Connect with a doctor anytime, day or night."
                 />
                 <FeatureCard 
-                  icon={<Activity className="h-6 w-6 text-emerald-600" />}
+                  icon={<Activity className="h-6 w-6 text-violet-600" />}
                   title="Health Records"
                   description="Share your health history with your provider."
                 />
                 <FeatureCard 
-                  icon={<HeartPulse className="h-6 w-6 text-emerald-600" />}
+                  icon={<HeartPulse className="h-6 w-6 text-violet-600" />}
                   title="Continuity of Care"
                   description="Follow up with the same doctor for ongoing care."
                 />
@@ -390,7 +408,7 @@ const HealthDashboard = () => {
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input type="checkbox" className="sr-only peer" defaultChecked />
-                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-emerald-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-violet-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-violet-600"></div>
                     </label>
                   </div>
                   <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
@@ -400,13 +418,15 @@ const HealthDashboard = () => {
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input type="checkbox" className="sr-only peer" defaultChecked />
-                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-emerald-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-violet-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-violet-600"></div>
                     </label>
                   </div>
                 </div>
               </div>
             </div>
           )}
+        </motion.div>
+        </AnimatePresence>
         </div>
       </div>
     </div>
@@ -435,7 +455,11 @@ const StatCard = ({ title, value, unit, trend, change, icon }: {
   };
 
   return (
-    <div className="bg-white p-4 rounded-xl border border-gray-200">
+    <motion.div
+      whileHover={{ y: -3, boxShadow: '0 10px 25px -10px rgba(124,58,237,0.25)' }}
+      transition={{ duration: 0.2 }}
+      className="bg-white p-4 rounded-xl border border-gray-200"
+    >
       <div className="flex justify-between items-start">
         <div>
           <p className="text-sm text-gray-500">{title}</p>
@@ -453,7 +477,7 @@ const StatCard = ({ title, value, unit, trend, change, icon }: {
           {icon}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
@@ -464,7 +488,7 @@ const FeatureCard = ({ icon, title, description }: {
 }) => (
   <div className="flex items-start">
     <div className="flex-shrink-0">
-      <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-emerald-50">
+      <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-violet-50">
         {icon}
       </div>
     </div>
@@ -507,7 +531,7 @@ const DeviceCard = ({
         className={`px-3 py-1 rounded-full text-sm font-medium ${
           connected 
             ? 'bg-gray-100 text-gray-800 hover:bg-gray-200' 
-            : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+            : 'bg-violet-100 text-violet-800 hover:bg-violet-200'
         }`}
       >
         {connected ? 'Disconnect' : 'Connect'}

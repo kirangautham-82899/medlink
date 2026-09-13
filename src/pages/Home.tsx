@@ -7,7 +7,7 @@ export default function Home() {
     <div className="relative overflow-hidden">
       {/* Glow background */}
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-[-10%] h-[40rem] w-[40rem] -translate-x-1/2 rounded-full bg-emerald-500/20 blur-3xl" />
+        <div className="absolute left-1/2 top-[-10%] h-[40rem] w-[40rem] -translate-x-1/2 rounded-full bg-violet-500/20 blur-3xl" />
         <div className="absolute right-[-10%] bottom-[-10%] h-[30rem] w-[30rem] rounded-full bg-teal-400/20 blur-3xl" />
       </div>
 
@@ -19,7 +19,7 @@ export default function Home() {
           transition={{ duration: 0.6 }}
           className="mx-auto max-w-3xl text-center"
         >
-          <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-sm text-emerald-700 shadow-sm ring-1 ring-emerald-200">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-sm text-violet-700 shadow-sm ring-1 ring-violet-200">
             <ShieldCheck className="h-4 w-4" /> Trusted, real‑time availability
           </div>
           <h1 className="mt-6 text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
@@ -31,13 +31,13 @@ export default function Home() {
           <div className="mt-10 flex items-center justify-center gap-4">
             <Link
               to="/finder"
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-white shadow-lg shadow-emerald-600/30 hover:bg-emerald-700 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-violet-600 px-6 py-3 text-white shadow-lg shadow-violet-600/30 hover:bg-violet-700 transition-colors"
             >
               <MapPin className="h-5 w-5" /> Open Finder
             </Link>
             <a
               href="#features"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-emerald-700 ring-1 ring-emerald-200 hover:ring-emerald-300 transition"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-violet-700 ring-1 ring-violet-200 hover:ring-violet-300 transition"
             >
               <Sparkles className="h-5 w-5" /> See Features
             </a>
@@ -79,7 +79,7 @@ export default function Home() {
               className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
             >
               <div className="flex items-center gap-3">
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-violet-700">
                   <HeartPulse className="h-5 w-5" />
                 </div>
                 <h3 className="text-base font-semibold text-gray-900">{f.title}</h3>

@@ -24,11 +24,11 @@ export default function PharmacyFinder() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <div className="bg-emerald-600 text-white">
+      <div className="bg-violet-600 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="max-w-3xl">
             <h1 className="text-4xl font-bold tracking-tight">Find Medications Near You</h1>
-            <p className="mt-4 text-lg text-emerald-100">
+            <p className="mt-4 text-lg text-violet-100">
               Compare prices, check real-time inventory, and get the best deals on your prescriptions.
             </p>
             
@@ -40,14 +40,14 @@ export default function PharmacyFinder() {
                 </div>
                 <input
                   type="text"
-                  className="block w-full pl-10 pr-3 py-4 border border-transparent rounded-lg bg-white/20 placeholder-emerald-100 text-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-emerald-600"
+                  className="block w-full pl-10 pr-3 py-4 border border-transparent rounded-lg bg-white/20 placeholder-violet-100 text-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-violet-600"
                   placeholder="Search for medications, pharmacies..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
                 <button
                   type="submit"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-emerald-700 bg-white hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-violet-700 bg-white hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-violet-500"
                 >
                   {isLoading ? (
                     <>
@@ -67,12 +67,12 @@ export default function PharmacyFinder() {
             <div className="mt-6 flex flex-wrap gap-3">
               <button
                 onClick={() => navigate('/medications')}
-                className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-emerald-700 bg-white hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
+                className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-violet-700 bg-white hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-violet-500"
               >
                 <Pill className="-ml-1 mr-2 h-5 w-5" />
                 My Medications
               </button>
-              <button className="inline-flex items-center px-4 py-2 border border-white/30 text-sm font-medium rounded-md text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500">
+              <button className="inline-flex items-center px-4 py-2 border border-white/30 text-sm font-medium rounded-md text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-violet-500">
                 <Bell className="-ml-1 mr-2 h-5 w-5" />
                 Set Price Alerts
               </button>
@@ -90,7 +90,7 @@ export default function PharmacyFinder() {
               onClick={() => setActiveTab('list')}
               className={`whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm ${
                 activeTab === 'list'
-                  ? 'border-emerald-500 text-emerald-600'
+                  ? 'border-violet-500 text-violet-600'
                   : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
               }`}
             >
@@ -100,7 +100,7 @@ export default function PharmacyFinder() {
               onClick={() => setActiveTab('map')}
               className={`whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm ${
                 activeTab === 'map'
-                  ? 'border-emerald-500 text-emerald-600'
+                  ? 'border-violet-500 text-violet-600'
                   : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
               }`}
             >
@@ -120,7 +120,7 @@ export default function PharmacyFinder() {
               <p className="mt-1">We're working on bringing you an interactive map view.</p>
               <button
                 onClick={() => setActiveTab('list')}
-                className="mt-4 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
+                className="mt-4 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-violet-600 hover:bg-violet-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-violet-500"
               >
                 Back to List View
               </button>

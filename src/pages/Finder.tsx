@@ -256,7 +256,7 @@ export default function Finder() {
             </button>
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-white hover:bg-emerald-700"
+              className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2 text-white hover:bg-violet-700"
             >
               <MapPin className="h-4 w-4" /> Find
             </button>
@@ -281,7 +281,7 @@ export default function Finder() {
                 <button key={v}
                   type="button"
                   onClick={()=> setFilters(f=>({...f, minQty: v}))}
-                  className={`rounded-full px-2 py-1 text-[11px] border ${filters.minQty===v ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white/80 dark:bg-slate-900/60 border-slate-300 dark:border-slate-700'}`}
+                  className={`rounded-full px-2 py-1 text-[11px] border ${filters.minQty===v ? 'bg-violet-600 text-white border-violet-600' : 'bg-white/80 dark:bg-slate-900/60 border-slate-300 dark:border-slate-700'}`}
                 >{v === 0 ? 'Any' : `${v}+`}</button>
               ))}
             </div>
@@ -339,19 +339,19 @@ export default function Finder() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25, delay: idx * 0.04 }}
                 whileHover={{ scale: 1.01 }}
-                className={`py-3 flex items-center justify-between ${selectedId === r.id ? 'bg-emerald-50/60 dark:bg-emerald-500/10' : hoverId === r.id ? 'ring-2 ring-emerald-300/60 bg-emerald-50/40 dark:bg-emerald-500/5' : ''}`}
+                className={`py-3 flex items-center justify-between ${selectedId === r.id ? 'bg-violet-50/60 dark:bg-violet-500/10' : hoverId === r.id ? 'ring-2 ring-violet-300/60 bg-violet-50/40 dark:bg-violet-500/5' : ''}`}
                 onClick={() => setSelectedId(r.id)}
               >
                 <div className="min-w-0">
                   <p className="font-medium tracking-wide text-slate-900 dark:text-slate-100 truncate flex items-center gap-2">
                     {r.name}
                     <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs
-                      ${r.trust >= 92 ? 'bg-emerald-100 text-emerald-800' : r.trust >= 85 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}`}
+                      ${r.trust >= 92 ? 'bg-violet-100 text-violet-800' : r.trust >= 85 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}`}
                     >
                       <Shield className="h-3 w-3" /> {r.trust}%
                     </span>
                     <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs
-                      ${r.qty > 20 ? 'bg-emerald-100 text-emerald-800' : r.qty > 5 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}`}
+                      ${r.qty > 20 ? 'bg-violet-100 text-violet-800' : r.qty > 5 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}`}
                     >
                       Qty: {r.qty}
                     </span>
@@ -367,9 +367,9 @@ export default function Finder() {
                     />
                   </div>
                   <div className="mt-2 flex flex-wrap gap-2 text-[10px] text-slate-600 dark:text-slate-400">
-                    {r.openNow && <span className="rounded bg-emerald-50 px-2 py-0.5 text-emerald-700">Open</span>}
+                    {r.openNow && <span className="rounded bg-violet-50 px-2 py-0.5 text-violet-700">Open</span>}
                     {r.hours24 && <span className="rounded bg-blue-50 px-2 py-0.5 text-blue-700">24/7</span>}
-                    {r.insurance && <span className="rounded bg-emerald-50 px-2 py-0.5 text-emerald-700">Insurance</span>}
+                    {r.insurance && <span className="rounded bg-violet-50 px-2 py-0.5 text-violet-700">Insurance</span>}
                     {r.languages.map(l => <span key={l} className="rounded bg-gray-100 px-2 py-0.5">{l.toUpperCase()}</span>)}
                   </div>
                 </div>

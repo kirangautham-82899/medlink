@@ -190,7 +190,7 @@ export default function PharmacyInventory() {
               <input
                 type="text"
                 placeholder="Search pharmacies..."
-                className="w-full rounded-lg border border-gray-300 py-2 pl-10 pr-10 focus:border-emerald-500 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-gray-300 py-2 pl-10 pr-10 focus:border-violet-500 focus:ring-violet-500"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -222,7 +222,7 @@ export default function PharmacyInventory() {
                     <label className="flex items-center">
                       <input
                         type="checkbox"
-                        className="h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
+                        className="h-4 w-4 rounded border-gray-300 text-violet-600 focus:ring-violet-500"
                         checked={filters.inStockOnly}
                         onChange={() =>
                           setFilters((f) => ({ ...f, inStockOnly: !f.inStockOnly }))
@@ -282,8 +282,8 @@ export default function PharmacyInventory() {
               <button
                 key={pharmacy.id}
                 onClick={() => setSelectedPharmacy(pharmacy)}
-                className={`w-full text-left border-b border-gray-100 px-4 py-3 flex flex-col hover:bg-emerald-50 ${
-                  selectedPharmacy?.id === pharmacy.id ? 'bg-emerald-100' : ''
+                className={`w-full text-left border-b border-gray-100 px-4 py-3 flex flex-col hover:bg-violet-50 ${
+                  selectedPharmacy?.id === pharmacy.id ? 'bg-violet-100' : ''
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -311,7 +311,7 @@ export default function PharmacyInventory() {
                       e.stopPropagation();
                       handlePrescriptionTransfer(pharmacy.id);
                     }}
-                    className="ml-auto text-emerald-600 hover:text-emerald-800 text-xs font-semibold"
+                    className="ml-auto text-violet-600 hover:text-violet-800 text-xs font-semibold"
                   >
                     Transfer Prescription
                   </button>
@@ -352,7 +352,7 @@ export default function PharmacyInventory() {
                 <input
                   type="text"
                   placeholder="Search medications..."
-                  className="w-full rounded-lg border border-gray-300 py-2 pl-10 pr-4 focus:border-emerald-500 focus:ring-emerald-500"
+                  className="w-full rounded-lg border border-gray-300 py-2 pl-10 pr-4 focus:border-violet-500 focus:ring-violet-500"
                   value={medSearchQuery}
                   onChange={(e) => setMedSearchQuery(e.target.value)}
                 />
@@ -360,21 +360,21 @@ export default function PharmacyInventory() {
               <div className="flex items-center space-x-4">
                 <button
                   onClick={() => handleSort('price')}
-                  className="inline-flex items-center gap-1 text-sm text-gray-700 hover:text-emerald-600"
+                  className="inline-flex items-center gap-1 text-sm text-gray-700 hover:text-violet-600"
                 >
                   Sort by Price
                   <ArrowUpDown className="h-4 w-4" />
                 </button>
                 <button
                   onClick={() => handleSort('distance')}
-                  className="inline-flex items-center gap-1 text-sm text-gray-700 hover:text-emerald-600"
+                  className="inline-flex items-center gap-1 text-sm text-gray-700 hover:text-violet-600"
                 >
                   Sort by Distance
                   <ArrowUpDown className="h-4 w-4" />
                 </button>
                 <button
                   onClick={() => handleSort('rating')}
-                  className="inline-flex items-center gap-1 text-sm text-gray-700 hover:text-emerald-600"
+                  className="inline-flex items-center gap-1 text-sm text-gray-700 hover:text-violet-600"
                 >
                   Sort by Rating
                   <ArrowUpDown className="h-4 w-4" />
@@ -396,8 +396,8 @@ export default function PharmacyInventory() {
                       onClick={() => setSelectedMedication(med)}
                       className={`cursor-pointer p-3 rounded-lg border ${
                         selectedMedication?.id === med.id
-                          ? 'border-emerald-600 bg-emerald-50'
-                          : 'border-gray-200 hover:border-emerald-400 hover:bg-emerald-50'
+                          ? 'border-violet-600 bg-violet-50'
+                          : 'border-gray-200 hover:border-violet-400 hover:bg-violet-50'
                       }`}
                     >
                       <div className="flex justify-between items-center">
@@ -456,7 +456,7 @@ export default function PharmacyInventory() {
                 </p>
                 <button
                   onClick={() => handleSetPriceAlert(selectedMedication)}
-                  className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700"
+                  className="px-4 py-2 bg-violet-600 text-white rounded-lg hover:bg-violet-700"
                 >
                   Set Price Alert
                 </button>

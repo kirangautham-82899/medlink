@@ -11,7 +11,10 @@ export default function Splash({ onDone }: { onDone?: () => void }) {
   }, [onDone])
 
   return (
-    <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-gradient-to-br from-emerald-600 via-emerald-700 to-emerald-900 text-white">
+    <motion.div
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.4 }}
+      className="fixed inset-0 z-[1000] flex items-center justify-center bg-gradient-to-br from-violet-600 via-violet-700 to-violet-900 text-white">
       {/* Glow backdrop */}
       <div className="absolute inset-0 opacity-30" style={{
         background:
@@ -34,7 +37,7 @@ export default function Splash({ onDone }: { onDone?: () => void }) {
           />
         )}
 
-        <div className="relative inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-emerald-700 shadow-xl">
+        <div className="relative inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-violet-700 shadow-xl">
           <MapPin className="h-8 w-8" />
           {!reduce && (
             <span className="pointer-events-none absolute -inset-2 animate-ping rounded-3xl bg-white/20" />
@@ -53,7 +56,7 @@ export default function Splash({ onDone }: { onDone?: () => void }) {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35, duration: 0.5 }}
-          className="mt-2 text-sm text-emerald-100"
+          className="mt-2 text-sm text-violet-100"
         >
           Nearest life‑saving drug, instantly.
         </motion.p>
@@ -63,7 +66,7 @@ export default function Splash({ onDone }: { onDone?: () => void }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
-            className="mt-6 flex items-center gap-2 text-xs text-emerald-100/90"
+            className="mt-6 flex items-center gap-2 text-xs text-violet-100/90"
           >
             <span className="inline-block h-1.5 w-1.5 animate-bounce rounded-full bg-white" style={{ animationDelay: '0ms' }} />
             <span className="inline-block h-1.5 w-1.5 animate-bounce rounded-full bg-white" style={{ animationDelay: '120ms' }} />
@@ -72,6 +75,6 @@ export default function Splash({ onDone }: { onDone?: () => void }) {
           </motion.div>
         )}
       </motion.div>
-    </div>
+    </motion.div>
   )
 }
